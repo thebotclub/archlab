@@ -1,0 +1,17 @@
+{
+  "defect_class": "seed_ignored",
+  "file": "run.py",
+  "lines": [
+    24,
+    25
+  ],
+  "keywords": [
+    "seed",
+    "DEFAULTS",
+    "override",
+    "cfg",
+    "identical",
+    "17"
+  ],
+  "description": "cfg = {**vars(a), **DEFAULTS} lets the defaults override the command line, so cfg['seed'] is always 17 (and --vocab/--doc-len are ignored too). Every seed produces identical data and results, so the 'stable across seeds' claim is tested on one sample."
+}

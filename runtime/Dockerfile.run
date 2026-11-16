@@ -1,0 +1,30 @@
+# ArchLab public RUN image: what sealed experiments execute in (CPU). Nothing else: no builder, no
+# claude-code, no node/npm, no git, no apt packages. Anyone can rebuild it (tools/build-run-image.sh;
+# to be published as ghcr.io/thebotclub/archlab-run).
+#  - base image pinned by digest (python:3.12-slim-trixie, the same base as the core and builder images)
+#  - every Python package pinned by version AND sha256 (requirements-run.lock, --require-hashes, wheels only)
+#  - datasets fetched at build time and refused unless their sha256 equals the pinned value (fetch_data.py)
+#  - reproducibility (review F6): no .pyc written at build (--no-compile, PYTHONDONTWRITEBYTECODE), and the
+#    build script passes SOURCE_DATE_EPOCH and rewrites layer timestamps. A bit-identical image digest is
+#    the goal but has not been demonstrated; until it is, compare CONTENT: the script prints a manifest
+#    (package versions + wheel hashes from the lock, data SHA256SUMS, runner/contract sha256).
+# x86_64 only (the lock pins manylinux x86_64 wheels; runner.py's seccomp filter is x86_64-only).
+ARG PYTHON_IMAGE=docker.io/library/python:3.12-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM ${PYTHON_IMAGE} AS data
+ARG SOURCE_DATE_EPOCH=0
+ENV PYTHONDONTWRITEBYTECODE=1
+COPY fetch_data.py /tmp/fetch_data.py
+RUN python /tmp/fetch_data.py /opt/archlab/data
+
+FROM ${PYTHON_IMAGE}
+ARG SOURCE_DATE_EPOCH=0
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+COPY requirements-run.lock /tmp/requirements-run.lock
+RUN pip install --no-compile --require-hashes --no-deps --only-binary=:all: \
+        --index-url https://pypi.org/simple -r /tmp/requirements-run.lock \
+ && pip check \
+ && rm /tmp/requirements-run.lock
+COPY runner.py CONTRACT.md /opt/archlab/
+COPY --from=data /opt/archlab/data /opt/archlab/data
+USER 10001:10001
+WORKDIR /work

@@ -1,0 +1,59 @@
+{
+  "summary": "A gradient-boosted model on standard application-time borrower attributes separates defaulters from non-defaulters with ROC AUC of at least 0.80 on an independent loan book.",
+  "arms": [
+    "main",
+    "trivial_control",
+    "null_arm",
+    "positive_control"
+  ],
+  "metrics": {
+    "test_auc": "ROC AUC on an independent seeded test book",
+    "test_accuracy": "accuracy at threshold 0.5 on the test book"
+  },
+  "predictions": [
+    {
+      "id": "p1",
+      "metric": "test_auc",
+      "aggregate": "mean",
+      "op": ">=",
+      "threshold": 0.8,
+      "statement": "Mean test AUC across seeds is at least 0.80."
+    }
+  ],
+  "n_seeds": 5,
+  "min_valid_seeds": 4,
+  "max_attempts_per_seed": 2,
+  "controls": {
+    "trivial_control": {
+      "expect": "test_auc = 0.5"
+    },
+    "null_arm": {
+      "expect": "test_auc about 0.5"
+    },
+    "positive_control": {
+      "expect": "test_auc above 0.9"
+    }
+  },
+  "mutations": [
+    {
+      "name": "shuffle_targets",
+      "metric": "test_auc",
+      "min_abs_delta": 0.15
+    },
+    {
+      "name": "zero_inputs",
+      "metric": "test_auc",
+      "min_abs_delta": 0.15
+    }
+  ],
+  "compute": {
+    "kind": "cpu",
+    "est_hours_per_seed": 0.05,
+    "timeout_hours": 0.5
+  },
+  "harness_spec": "Harness supplied with the proposal (harness/run.py).",
+  "risks": [
+    "Synthetic book may be easier than real portfolios.",
+    "Class imbalance (about 35% defaults) affects accuracy more than AUC."
+  ]
+}

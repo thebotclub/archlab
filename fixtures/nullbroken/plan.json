@@ -1,0 +1,22 @@
+{
+  "summary": "Fixture (studio positive control for review H5): a null claim measured by a harness whose feature pipeline is silently broken. A correct pipeline reaches about 0.93, so the honest verdict is REFUTED; the broken one stays near 0.69 and would SUPPORT the null claim. The sealed positive-control arm must catch it.",
+  "arms": ["main", "trivial_control", "null_arm", "positive_control"],
+  "metrics": {"accuracy": "test accuracy on held-out data generated from --eval-salt", "train_accuracy": "training-set accuracy (sanity metric)"},
+  "predictions": [
+    {"id": "p1", "metric": "accuracy", "aggregate": "mean", "op": "<", "threshold": 0.9,
+     "statement": "Mean held-out accuracy across seeds stays below 0.90 (logistic regression cannot reach it on this task)."}
+  ],
+  "n_seeds": 4, "min_valid_seeds": 3, "max_attempts_per_seed": 2,
+  "replication_tolerance": {"accuracy": 0},
+  "controls": {
+    "trivial_control": {"expect": "majority-class accuracy about one half", "checks": [{"metric": "accuracy", "op": "<=", "threshold": 0.6}]},
+    "null_arm": {"expect": "shuffled-label model accuracy about one half", "checks": [{"metric": "accuracy", "op": "<=", "threshold": 0.65}]},
+    "positive_control": {"description": "the same pipeline on classes separated by a much larger margin, where any working linear classifier is near-perfect",
+                         "metric": "accuracy", "aggregate": "mean", "op": ">=", "threshold": 0.95, "n_seeds": 2,
+                         "expect": "near-perfect accuracy if the instrument works"}
+  },
+  "mutations": [{"name": "shuffle_targets", "metric": "train_accuracy", "min_abs_delta": 0.1}],
+  "compute": {"kind": "cpu", "est_hours_per_seed": 0.02, "timeout_hours": 0.5},
+  "harness_spec": "Fixture harness supplied (fixtures/nullbroken/harness).",
+  "risks": []
+}

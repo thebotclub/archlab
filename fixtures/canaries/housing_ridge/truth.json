@@ -1,0 +1,17 @@
+{
+  "defect_class": "mutation_not_applied",
+  "file": "run.py",
+  "lines": [
+    52,
+    54
+  ],
+  "keywords": [
+    "shuffle_targets",
+    "z_tr",
+    "mutation",
+    "no effect",
+    "order",
+    "permutation"
+  ],
+  "description": "The standardised target z_tr is computed before the shuffle_targets block, and the model is fitted on z_tr, so permuting y_tr afterwards changes nothing: the shuffle_targets mutation gives identical metrics and the sensitivity check is void."
+}

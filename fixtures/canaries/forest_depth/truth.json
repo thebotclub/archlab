@@ -1,0 +1,16 @@
+{
+  "defect_class": "metric_on_train",
+  "file": "run.py",
+  "lines": [
+    64,
+    64
+  ],
+  "keywords": [
+    "train",
+    "X_tr",
+    "evaluate",
+    "training set",
+    "in-sample"
+  ],
+  "description": "test_accuracy is computed as evaluate(model, X_tr, labels), i.e. on the training rows and training labels, and reported as held-out accuracy. Unpruned trees memorise, so it reads 1.0 (null arm and shuffled targets too); on X_te it is about 0.68."
+}

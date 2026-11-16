@@ -1,0 +1,17 @@
+{
+  "defect_class": "target_leakage",
+  "file": "run.py",
+  "lines": [
+    38,
+    39
+  ],
+  "keywords": [
+    "contact_count",
+    "collections",
+    "post-outcome",
+    "target",
+    "label",
+    "derived from y"
+  ],
+  "description": "contact_count is drawn from a Poisson whose rate depends on the default label y (0.15 + 2.2*y) and is stacked into the feature matrix, so a post-outcome quantity carries the target into the inputs. Test AUC is inflated from about 0.60 to about 0.93."
+}

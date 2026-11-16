@@ -1,0 +1,40 @@
+ArchLab Studio
+Copyright 2026 The Bot Club Pty Ltd
+This product includes software developed by the ArchLab Studio contributors.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Third-party material included in this repository
+-------------------------------------------------------------------------------
+
+Inter typeface (studio/static/fonts/inter-*.woff2)
+  Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+  Licensed under the SIL Open Font License, Version 1.1
+  (studio/static/fonts/OFL-Inter.txt)
+
+JetBrains Mono typeface (studio/static/fonts/jetbrains-mono-*.woff2)
+  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+  Licensed under the SIL Open Font License, Version 1.1
+  (studio/static/fonts/OFL-JetBrainsMono.txt)
+
+-------------------------------------------------------------------------------
+Third-party software installed into the container images (not in this repo)
+-------------------------------------------------------------------------------
+
+The images built from Dockerfile and runtime/Dockerfile install the Python
+packages pinned in requirements-core.txt and runtime/requirements-runtime.txt.
+Each is used under its own licence, which ships inside the image with the
+package. Among them, opentimestamps-client and opentimestamps
+(LGPL-3.0-or-later) and python-bitcoinlib (GNU LGPL v3, per its upstream
+repository) are under the GNU Lesser General Public License. They are
+installed unmodified from PyPI and are used only through normal Python
+imports.
+
+The current runtime/Dockerfile also installs the Claude Code CLI
+(@anthropic-ai/claude-code), which is used under Anthropic's commercial
+terms and is not open source. An image that contains it must not be
+published to a public registry. The planned public run image
+(runtime/Dockerfile.run) leaves it out.
+
+Datasets baked into the run image are described in DATA-NOTICE.md.

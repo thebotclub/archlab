@@ -1,0 +1,16 @@
+[project]
+name = "archlab-studio"
+version = "0.1.0"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["opentimestamps-client>=0.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+# tools/verify.py: drand BLS signature (else only a NOTE from relays) and the Rekor entry of Seal-2 (required)
+verify = ["py_ecc>=8", "cryptography>=44"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: hits real TSAs / OTS calendars (opt in: pytest -m network)"]
+addopts = "-m 'not network'"

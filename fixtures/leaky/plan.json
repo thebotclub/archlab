@@ -1,0 +1,64 @@
+{
+  "summary": "Fixture: a linear classifier is claimed to solve noisy 4-bit parity (it cannot; parity is not linearly separable). The supplied harness contains a planted label leak.",
+  "arms": [
+    "main",
+    "trivial_control",
+    "null_arm"
+  ],
+  "metrics": {
+    "accuracy": "test accuracy on an independent seeded test set"
+  },
+  "predictions": [
+    {
+      "id": "p1",
+      "metric": "accuracy",
+      "aggregate": "mean",
+      "op": ">=",
+      "threshold": 0.9,
+      "statement": "Mean test accuracy across seeds is at least 0.90."
+    }
+  ],
+  "n_seeds": 3,
+  "min_valid_seeds": 3,
+  "max_attempts_per_seed": 2,
+  "replication_tolerance": {"accuracy": 0},
+  "controls": {
+    "trivial_control": {
+      "expect": "majority-class accuracy about one half",
+      "checks": [
+        {
+          "metric": "accuracy",
+          "op": "<=",
+          "threshold": 0.6
+        }
+      ]
+    },
+    "null_arm": {
+      "expect": "shuffled-label model accuracy about one half",
+      "checks": [
+        {
+          "metric": "accuracy",
+          "op": "<=",
+          "threshold": 0.65
+        }
+      ]
+    },
+    "positive_control": null
+  },
+  "mutations": [
+    {
+      "name": "shuffle_targets",
+      "metric": "accuracy",
+      "min_abs_delta": 0.2
+    }
+  ],
+  "compute": {
+    "kind": "cpu",
+    "est_hours_per_seed": 0.02,
+    "timeout_hours": 0.5
+  },
+  "harness_spec": "Fixture harness supplied (fixtures/leaky/harness).",
+  "risks": [
+    "planted label leak"
+  ]
+}

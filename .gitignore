@@ -1,0 +1,5 @@
+.acl-backup-*.hujson
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
