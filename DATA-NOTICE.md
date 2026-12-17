@@ -4,7 +4,7 @@ The run image includes three public image-classification datasets so that harnes
 
 | Dataset | Source used | Licence | Status |
 |---|---|---|---|
-| MNIST | `https://ossci-datasets.s3.amazonaws.com/mnist/` (PyTorch mirror of the original files) | The original source (Y. LeCun, C. Cortes, C. J. C. Burges) states no licence. It is widely redistributed, and some catalogues list it as CC BY-SA 3.0. | **to confirm** |
+| MNIST | `https://ossci-datasets.s3.amazonaws.com/mnist/` (PyTorch mirror of the original files) | Redistributed here under CC BY-SA 3.0, the licence under which MNIST is commonly distributed. Creators: Yann LeCun, Corinna Cortes and Christopher J. C. Burges. The original source page states no licence. | treated as CC BY-SA 3.0, with attribution; owner to confirm before the run image is published |
 | Fashion-MNIST | `http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/` | MIT. Copyright (c) 2017 Zalando SE. | confirmed: the repository licence of `zalandoresearch/fashion-mnist` is MIT |
 | Kuzushiji-MNIST (KMNIST) | `http://codh.rois.ac.jp/kmnist/dataset/kmnist/` | CC BY-SA 4.0 | confirmed from the official repository `rois-codh/kmnist` (README "License" section and repository licence, checked 2026-11-16) |
 
@@ -15,9 +15,12 @@ The run image includes three public image-classification datasets so that harnes
 
   Paper: Clanuwat et al., *Deep Learning for Classical Japanese Literature*, arXiv:1812.01718. The run image ships the files unmodified.
 - **Fashion-MNIST.** Xiao, Rasul and Vollgraf, *Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms*, arXiv:1708.07747. MIT licence, copyright (c) 2017 Zalando SE. The MIT notice must be kept with copies.
-- **MNIST.** LeCun, Cortes and Burges, *The MNIST database of handwritten digits*.
+- **MNIST.** LeCun, Cortes and Burges, *The MNIST database of handwritten digits*. Distributed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), which requires attribution and that derivatives of the data be shared alike. Suggested attribution:
+  > "The MNIST database of handwritten digits" by Yann LeCun, Corinna Cortes and Christopher J. C. Burges, used under CC BY-SA 3.0.
+
+  The run image ships the files unmodified. Because the original source states no licence, the CC BY-SA 3.0 basis rests on how the dataset is commonly distributed; the owner should confirm it before the run image is published.
 
 ## Before publishing the run image
 
-1. Confirm the MNIST terms, or stop redistributing MNIST and have harnesses download it themselves.
-2. Put this notice, the KMNIST attribution and the MIT notice for Fashion-MNIST inside the image (e.g. `/opt/archlab/data/NOTICE`).
+1. Confirm that redistributing MNIST under CC BY-SA 3.0 (with the attribution above) is acceptable, or stop redistributing MNIST and have harnesses download it themselves.
+2. Put this notice, the MNIST and KMNIST attributions and the MIT notice for Fashion-MNIST inside the image (e.g. `/opt/archlab/data/NOTICE`).
