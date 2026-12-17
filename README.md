@@ -2,7 +2,7 @@
 
 ArchLab Studio runs machine-learning experiments under a pre-registration discipline. You pose a hypothesis. The studio frames it and checks prior work. It then **seals** the plan before any result exists: the predictions, the seed block, the controls and the decision script are fixed in advance. Next it builds the harness, seals the exact code and image, runs the experiment on guarded compute, and applies the sealed decision script to the raw results. Independent reviewer models then attack the outcome, and the studio returns a verdict with its evidence.
 
-Every seal is a hash commitment published to a public append-only ledger (`thebotclub/archlab-ledger`) and timestamped by two independent RFC 3161 authorities plus OpenTimestamps (Bitcoin). When a project is published, its salts and sealed documents are revealed, so anyone can check them against the commitments.
+Every seal is a hash commitment published to a public append-only ledger ([`thebotclub/archlab-ledger`](https://github.com/thebotclub/archlab-ledger)) and timestamped by two independent RFC 3161 authorities plus OpenTimestamps (Bitcoin). When a project is published, its salts and sealed documents are revealed, so anyone can check them against the commitments.
 
 ## Verify a published result
 
@@ -64,8 +64,10 @@ python -m pytest -q          # network tests (live TSAs / OpenTimestamps) are op
 
 ## Licence
 
-Code is licensed under Apache-2.0 (`LICENSE`); third-party notices are in `NOTICE`. The datasets used by the run image have their own licences (`DATA-NOTICE.md`). To report a security issue, see `SECURITY.md`.
+Code is licensed under Apache-2.0 ([`LICENSE`](LICENSE)); third-party notices are in [`NOTICE`](NOTICE). The datasets used by the run image have their own licences ([`DATA-NOTICE.md`](DATA-NOTICE.md)). To report a security issue, see [`SECURITY.md`](SECURITY.md).
 
-Details and residual risks: `docs/SEALING.md`.
+ArchLab Studio is built and operated by The Bot Club Pty Ltd (ABN 99 695 980 226), Melbourne, Australia — https://thebot.club.
+
+Details and residual risks: [`docs/SEALING.md`](docs/SEALING.md).
 
 Trust assumptions: Rekor's search index is the only enumeration of entries under the operator key pinned in `sealkit/rekor.py`, and Rekor marks that endpoint deprecated and possibly incomplete; drand's League of Entropy does not collude; the TSAs and Rekor sign honestly.
